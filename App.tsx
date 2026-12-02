@@ -11,6 +11,10 @@ import ForgotPassword from './src/authorization/Forgotpassword';
 import SetPassword from './src/authorization/Setpassword';
 import Home from './src/components/Home';
 import Search from './src/components/Search';
+import SpecialOffer from './src/components/SpecialOffer';
+import ProductDetails from './src/components/ProductDetails';
+import { NavTab } from './src/components/BottomNav';
+import { Product } from './src/data/products';
 import { colors } from './src/theme';
 
 // Бет түрлері. Жаңа бет қосқанда осында атын қосамыз.
@@ -23,7 +27,10 @@ type Page =
   | 'forgot'
   | 'setPassword'
   | 'home'
-  | 'search';
+  | 'search'
+  | 'specialOffer'
+  | 'productDetails'
+  | 'cart';
 
 export default function App() {
   const [page, setPage] = useState<Page>('launch');
@@ -31,6 +38,27 @@ export default function App() {
   // Onboarding аяқталғанда қай бетке өтетінін есте сақтаймыз
   // (Log In басылса 'login', Sign Up басылса 'signup')
   const [afterOnboarding, setAfterOnboarding] = useState<Page>('login');
+
+  // Таңдалған тауар және себет
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [cart, setCart] = useState<Product[]>([]);
+
+  const addToCart = (product: Product) => setCart((c) => [...c, product]);
+
+  // Төменгі навигация батырмалары басылғанда
+  const handleNav = (tab: NavTab) => {
+    switch (tab) {
+      case 'home':
+        return setPage('home');
+      case 'offers':
+        return setPage('specialOffer');
+      case 'cart':
+        return setPage('cart');
+      // 'list' және 'profile' беттері әзірге жоқ
+      default:
+        return;
+    }
+  };
 
   switch (page) {
     case 'launch':
@@ -90,10 +118,56 @@ export default function App() {
       );
 
     case 'home':
-      return <Home onSearch={() => setPage('search')} />;
+      return (
+        <Home
+          onSearch={() => setPage('search')}
+          onSpecialOffer={() => setPage('specialOffer')}
+          onNavPress={handleNav}
+        />
+      );
 
     case 'search':
       return <Search onBack={() => setPage('home')} />;
+
+    case 'specialOffer':
+      return (
+        <SpecialOffer
+          onBack={() => setPage('home')}
+          onSearch={() => setPage('search')}
+          onProductPress={(p) => {
+            setSelectedProduct(p);
+            setPage('productDetails');
+          }}
+          onAddToCart={addToCart}
+          onNavPress={handleNav}
+        />
+      );
+
+    case 'productDetails':
+      return (
+        <ProductDetails
+          product={selectedProduct ?? undefined}
+          onBack={() => setPage('specialOffer')}
+          onSearch={() => setPage('search')}
+          onAddToCart={addToCart}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Себет беті әзірге уақытша (келесі қадамда жасаймыз)
+    case 'cart':
+      return (
+        <View style={styles.temp}>
+          <StatusBar style="dark" />
+          <Text style={styles.tempText}>Себетте: {cart.length} тауар</Text>
+          <Text
+            style={[styles.tempText, { marginTop: 16, color: colors.link }]}
+            onPress={() => setPage('specialOffer')}
+          >
+            Артқа
+          </Text>
+        </View>
+      );
 
     // Белгісіз бет болса уақытша экран
     default:

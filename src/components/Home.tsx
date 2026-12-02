@@ -4,6 +4,7 @@ import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { StatusBar } from 'expo-status-bar';
 import { colors } from '../theme';
+import { NavTab } from './BottomNav';
 
 // Figma-дан экспортталған төрт сурет (assets/images/ папкасында тұруы керек)
 const headerImage = require('../../assets/header.png'); // 393x373: Hi Welcome Back + баннер + Categories
@@ -13,9 +14,14 @@ const tabBarImage = require('../../assets/tab-bar.png'); // 393x58
 
 type Props = {
   onSearch: () => void; // лупа басылғанда Search бетіне өту
+  onSpecialOffer?: () => void; // баннер басылғанда Special Offer бетіне өту
+  onNavPress?: (tab: NavTab) => void; // төменгі мәзір басылғанда
 };
 
-export default function Home({ onSearch }: Props) {
+// Төменгі мәзірдегі 5 иконка (тәртібі суреттегідей)
+const tabs: NavTab[] = ['home', 'list', 'cart', 'offers', 'profile'];
+
+export default function Home({ onSearch, onSpecialOffer, onNavPress }: Props) {
   return (
     <View style={styles.container}>
       <StatusBar style="dark" />
@@ -32,6 +38,12 @@ export default function Home({ onSearch }: Props) {
           <Pressable
             style={styles.searchArea}
             onPress={onSearch}
+          />
+
+          {/* Баннер: басылғанда Special Offer бетіне өтеді */}
+          <Pressable
+            style={styles.bannerArea}
+            onPress={onSpecialOffer}
           />
         </View>
 
@@ -55,11 +67,11 @@ export default function Home({ onSearch }: Props) {
         <Image source={tabBarImage} style={styles.tabBarImage} />
 
         <View style={styles.tabRow}>
-          {['home', 'list', 'cart', 'orders', 'profile'].map((name) => (
+          {tabs.map((name) => (
             <Pressable
               key={name}
               style={styles.tabArea}
-              onPress={() => console.log('Мәзір басылды:', name)}
+              onPress={() => onNavPress?.(name)}
             />
           ))}
         </View>
@@ -95,6 +107,14 @@ const styles = StyleSheet.create({
     top: '8%',
     width: '10%',
     height: '10%',
+  },
+  // баннер: суреттің ортасында (дәл орнына қарай мәндерді өзгертіңіз)
+  bannerArea: {
+    position: 'absolute',
+    left: '5%',
+    top: '28%',
+    width: '90%',
+    height: '34%',
   },
 
   // Best Seller (393 x 207)
