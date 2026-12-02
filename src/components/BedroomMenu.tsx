@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  rooms: { flexDirection: 'row', justifyContent: 'center', gap: 24, paddingTop: 4 },
+  rooms: { flexDirection: 'row', justifyContent: 'center', gap: 16, paddingTop: 4 },
   room: { fontSize: 12, color: colors.placeholder },
   roomActive: { color: colors.primaryDark, fontWeight: '700' },
   grid: { flex: 1, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 16 },

@@ -19,7 +19,13 @@ import Profile from './src/components/Profile';
 import EditProfile from './src/components/EditProfile';
 import MyOrders from './src/components/MyOrders';
 import { NavTab } from './src/components/BottomNav';
-import { Product, bedProducts, sofaProducts, kitchenProducts } from './src/data/products';
+import {
+  Product,
+  bedProducts,
+  sofaProducts,
+  kitchenProducts,
+  diningProducts,
+} from './src/data/products';
 import { colors } from './src/theme';
 
 // Бет түрлері. Жаңа бет қосқанда осында атын қосамыз.
@@ -45,6 +51,9 @@ type Page =
   | 'kitchenMenu'
   | 'kitchenList'
   | 'kitchenProduct'
+  | 'diningMenu'
+  | 'diningList'
+  | 'diningProduct'
   | 'cart'
   | 'profile'
   | 'editProfile'
@@ -67,11 +76,12 @@ export default function App() {
   const addToCart = (product: Product) => setCart((c) => [...c, product]);
 
   // Бөлмелер арасында ауысу (Top Menu беттерінің жоғарғы жолағы)
-  const rooms = ['Bedroom', 'Living Room', 'Kitchen'];
+  const rooms = ['Bedroom', 'Living Room', 'Kitchen', 'Dining Room'];
   const goRoom = (room: string) => {
     if (room === 'Bedroom') setPage('bedroomMenu');
     else if (room === 'Living Room') setPage('livingRoomMenu');
     else if (room === 'Kitchen') setPage('kitchenMenu');
+    else if (room === 'Dining Room') setPage('diningMenu');
   };
 
   // Төменгі навигация батырмалары басылғанда
@@ -383,6 +393,75 @@ export default function App() {
           onAddToCart={addToCart}
           onReviews={() => {
             setReviewsBack('kitchenProduct');
+            setPage('userReviews');
+          }}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Dining Room: категориялар торы
+    case 'diningMenu':
+      return (
+        <BedroomMenu
+          title="Dining Room"
+          rooms={rooms}
+          activeRoom="Dining Room"
+          onRoomPress={goRoom}
+          showDecorRow={false}
+          leftTiles={[
+            { name: 'Chairs', flex: 38 },
+            { name: 'Storage', flex: 115 },
+            { name: 'Dining Tables', flex: 120 },
+          ]}
+          rightTiles={[
+            { name: 'Tables', flex: 65 },
+            { name: 'Decorative Light', flex: 61 },
+            { name: 'Decor', flex: 149 },
+          ]}
+          onBack={() => setPage('bedroomMenu')}
+          onSearch={() => setPage('search')}
+          onCategoryPress={(name) => {
+            // Әзірге тек Dining Tables беті бар
+            if (name === 'Dining Tables') setPage('diningList');
+          }}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Dining Table тізімі
+    case 'diningList':
+      return (
+        <SpecialOffer
+          title="Dining Table"
+          items={diningProducts}
+          filterByCategory={false}
+          activeNav="list"
+          onTabPress={(c) => {
+            if (c === 'Living Room') setPage('livingRoomMenu');
+          }}
+          onBack={() => setPage('diningMenu')}
+          onSearch={() => setPage('search')}
+          onProductPress={(p) => {
+            setSelectedProduct(p);
+            setPage('diningProduct');
+          }}
+          onAddToCart={addToCart}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Glass Table беті
+    case 'diningProduct':
+      return (
+        <ProductDetails
+          product={selectedProduct ?? diningProducts[4]}
+          title="Dining Table"
+          activeNav="list"
+          onBack={() => setPage('diningList')}
+          onSearch={() => setPage('search')}
+          onAddToCart={addToCart}
+          onReviews={() => {
+            setReviewsBack('diningProduct');
             setPage('userReviews');
           }}
           onNavPress={handleNav}

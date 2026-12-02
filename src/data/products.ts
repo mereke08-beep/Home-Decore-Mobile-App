@@ -50,3 +50,12 @@ export const kitchenProducts: Product[] = [
   { id: 'k4', name: 'Kitchen Shelving', price: 40.0, category: 'Kitchen', description: LOREM, emoji: '🧺' },
   { id: 'k5', name: 'Wooden Kitchen', price: 680.0, category: 'Kitchen', description: LOREM, emoji: '🗄️' },
 ];
+
+// Dining Room → Dining Table бетіндегі үстелдер
+export const diningProducts: Product[] = [
+  { id: 'd1', name: 'Deluxe Table', price: 420.0, category: 'Dining Room', description: LOREM, emoji: '🍽️' },
+  { id: 'd2', name: 'Modern Table', price: 320.0, category: 'Dining Room', description: LOREM, emoji: '🍽️' },
+  { id: 'd3', name: 'Modern Glass Table', price: 220.0, category: 'Dining Room', description: LOREM, emoji: '🪑' },
+  { id: 'd4', name: 'Bohemian Table', price: 410.0, category: 'Dining Room', description: LOREM, emoji: '🪑' },
+  { id: 'd5', name: 'Glass Table', price: 220.0, category: 'Dining Room', description: LOREM, emoji: '🪑' },
+];
