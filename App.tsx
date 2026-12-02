@@ -13,6 +13,9 @@ import Home from './src/components/Home';
 import Search from './src/components/Search';
 import SpecialOffer from './src/components/SpecialOffer';
 import ProductDetails from './src/components/ProductDetails';
+import Profile from './src/components/Profile'; 
+import EditProfile from './src/components/EditProfile'; 
+import MyOrders from './src/components/MyOrders'; 
 import { NavTab } from './src/components/BottomNav';
 import { Product } from './src/data/products';
 import { colors } from './src/theme';
@@ -30,7 +33,10 @@ type Page =
   | 'search'
   | 'specialOffer'
   | 'productDetails'
-  | 'cart';
+  | 'cart'
+  | 'profile' // ЖАҢА
+  | 'editProfile' // ЖАҢА
+  | 'myOrders'; // ЖАҢА
 
 export default function App() {
   const [page, setPage] = useState<Page>('launch');
@@ -54,7 +60,9 @@ export default function App() {
         return setPage('specialOffer');
       case 'cart':
         return setPage('cart');
-      // 'list' және 'profile' беттері әзірге жоқ
+      case 'profile': // ЖАҢА
+        return setPage('profile');
+      // 'list' беті әзірге жоқ
       default:
         return;
     }
@@ -153,6 +161,22 @@ export default function App() {
           onNavPress={handleNav}
         />
       );
+
+    // ЖАҢА: Профиль -> Edit Profile / My Orders
+    case 'profile':
+      return (
+        <Profile
+          onBack={() => setPage('home')}
+          onEdit={() => setPage('editProfile')}
+          onOrders={() => setPage('myOrders')}
+        />
+      );
+
+    case 'editProfile':
+      return <EditProfile onBack={() => setPage('profile')} />;
+
+    case 'myOrders':
+      return <MyOrders onBack={() => setPage('profile')} />;
 
     // Себет беті әзірге уақытша (келесі қадамда жасаймыз)
     case 'cart':

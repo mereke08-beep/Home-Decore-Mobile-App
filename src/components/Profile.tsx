@@ -3,9 +3,12 @@ import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView } from 'rea
 import { Ionicons } from '@expo/vector-icons';
 
 const PINK = '#F4A896';
-const LIGHT = '#FBEDE3';
 
-type Props = { navigation?: any };
+type Props = {
+  onBack?: () => void;
+  onEdit?: () => void;
+  onOrders?: () => void;
+};
 
 const menu = [
   { icon: 'key-outline', label: 'Privacy Policy' },
@@ -16,22 +19,22 @@ const menu = [
   { icon: 'log-out-outline', label: 'Logout' },
 ] as const;
 
-export default function Profile({ navigation }: Props) {
+export default function Profile({ onBack, onEdit, onOrders }: Props) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation?.goBack()}>
+        <TouchableOpacity onPress={onBack}>
           <Ionicons name="arrow-back" size={22} color="#222" />
         </TouchableOpacity>
         <Text style={styles.title}>My Profile</Text>
-        <TouchableOpacity onPress={() => navigation?.navigate('EditProfile')}>
+        <TouchableOpacity onPress={onEdit}>
           <Ionicons name="create-outline" size={22} color={PINK} />
         </TouchableOpacity>
       </View>
 
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={styles.center}>
-          <Image source={require('../../assets/images/avatar.png')} style={styles.avatar} />
+          <Image source={{ uri: 'https://i.pravatar.cc/300?img=47' }} style={styles.avatar} />
           <Text style={styles.name}>Madison Smith</Text>
           <Text style={styles.id}>ID: 25030024</Text>
         </View>
@@ -45,7 +48,7 @@ export default function Profile({ navigation }: Props) {
             <Ionicons name="heart-outline" size={24} color="#222" />
             <Text style={styles.tabText}>Wishlist</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.tab} onPress={() => navigation?.navigate('MyOrders')}>
+          <TouchableOpacity style={styles.tab} onPress={onOrders}>
             <Ionicons name="pricetag-outline" size={24} color="#222" />
             <Text style={styles.tabText}>My Orders</Text>
           </TouchableOpacity>

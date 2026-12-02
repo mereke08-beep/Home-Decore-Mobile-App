@@ -5,9 +5,9 @@ import { Ionicons } from '@expo/vector-icons';
 const PINK = '#F4A896';
 const LIGHT = '#FBEDE3';
 
-type Props = { navigation?: any };
+type Props = { onBack?: () => void };
 
-export default function EditProfile({ navigation }: Props) {
+export default function EditProfile({ onBack }: Props) {
   const [fullName, setFullName] = useState('Madison Smith');
   const [email, setEmail] = useState('Madisons@Example.Com');
   const [phone, setPhone] = useState('+123 4567 890');
@@ -17,7 +17,7 @@ export default function EditProfile({ navigation }: Props) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation?.goBack()}>
+        <TouchableOpacity onPress={onBack}>
           <Ionicons name="arrow-back" size={22} color="#222" />
         </TouchableOpacity>
         <Text style={styles.title}>My Profile</Text>
@@ -26,7 +26,7 @@ export default function EditProfile({ navigation }: Props) {
 
       <ScrollView contentContainerStyle={{ paddingBottom: 30 }}>
         <View style={styles.avatarWrap}>
-          <Image source={require('../../assets/images/avatar.png')} style={styles.avatar} />
+          <Image source={require('../../assets/avatar.png')} style={styles.avatar} />
           <TouchableOpacity style={styles.camera}>
             <Ionicons name="camera-outline" size={14} color="#222" />
           </TouchableOpacity>
@@ -42,7 +42,13 @@ export default function EditProfile({ navigation }: Props) {
           <TextInput style={styles.input} value={fullName} onChangeText={setFullName} />
 
           <Text style={styles.label}>Email</Text>
-          <TextInput style={styles.input} value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
+          <TextInput
+            style={styles.input}
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+          />
 
           <Text style={styles.label}>Mobile Number</Text>
           <TextInput style={styles.input} value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
@@ -54,15 +60,13 @@ export default function EditProfile({ navigation }: Props) {
           <View style={styles.genderRow}>
             {(['Male', 'Female'] as const).map((g) => (
               <TouchableOpacity key={g} style={styles.genderBtn} onPress={() => setGender(g)}>
-                <View style={styles.radio}>
-                  {gender === g && <View style={styles.radioDot} />}
-                </View>
+                <View style={styles.radio}>{gender === g && <View style={styles.radioDot} />}</View>
                 <Text style={styles.genderText}>{g}</Text>
               </TouchableOpacity>
             ))}
           </View>
 
-          <TouchableOpacity style={styles.updateBtn} onPress={() => navigation?.goBack()}>
+          <TouchableOpacity style={styles.updateBtn} onPress={onBack}>
             <Text style={styles.updateText}>Update Profile</Text>
           </TouchableOpacity>
         </View>
@@ -78,7 +82,7 @@ const styles = StyleSheet.create({
   avatarWrap: { alignSelf: 'center', zIndex: 2 },
   avatar: { width: 100, height: 100, borderRadius: 50 },
   camera: { position: 'absolute', right: 0, bottom: 0, width: 24, height: 24, borderRadius: 6, backgroundColor: PINK, alignItems: 'center', justifyContent: 'center' },
-  nameBand: { backgroundColor: LIGHT, alignItems: 'center', paddingVertical: 12, marginTop: -40, paddingTop: 48 },
+  nameBand: { backgroundColor: LIGHT, alignItems: 'center', paddingBottom: 12, marginTop: -40, paddingTop: 48 },
   name: { fontSize: 15, fontWeight: '700' },
   id: { fontSize: 10, color: '#555' },
   form: { paddingHorizontal: 20, marginTop: 20 },

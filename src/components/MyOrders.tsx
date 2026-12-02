@@ -17,15 +17,15 @@ type Order = {
 };
 
 const orders: Order[] = [
-  { id: '1', status: 'Delivered', date: 'May 15', name: 'Serenity Nightstand', price: '$7.50', qty: 1, total: '$7.50', image: require('../../assets/images/nightstand.png') },
-  { id: '2', status: 'Canceled', date: 'May 22', name: 'Blue Table Lamp', price: '$25', qty: 2, total: '$50', image: require('../../assets/images/lamp.png') },
-  { id: '3', status: 'Delivered', date: 'June 04', name: 'Bedroom Dresser', price: '$285', qty: 1, total: '$285', image: require('../../assets/images/dresser.png') },
-  { id: '4', status: 'Delivered', date: 'June 12', name: 'Green Bed', price: '$285', qty: 1, total: '$285', image: require('../../assets/images/bed.png') },
+  { id: '1', status: 'Delivered', date: 'May 15', name: 'Serenity Nightstand', price: '$7.50', qty: 1, total: '$7.50', image: { uri: 'https://picsum.photos/seed/nightstand/100' } },
+  { id: '2', status: 'Canceled', date: 'May 22', name: 'Blue Table Lamp', price: '$25', qty: 2, total: '$50', image: { uri: 'https://picsum.photos/seed/lamp/100' } },
+  { id: '3', status: 'Delivered', date: 'June 04', name: 'Bedroom Dresser', price: '$285', qty: 1, total: '$285', image: { uri: 'https://picsum.photos/seed/dresser/100' } },
+  { id: '4', status: 'Delivered', date: 'June 12', name: 'Green Bed', price: '$285', qty: 1, total: '$285', image: { uri: 'https://picsum.photos/seed/bed/100' } },
 ];
 
-type Props = { navigation?: any };
+type Props = { onBack?: () => void };
 
-export default function MyOrders({ navigation }: Props) {
+export default function MyOrders({ onBack }: Props) {
   const renderItem = ({ item }: { item: Order }) => (
     <View style={styles.card}>
       <View style={styles.topRow}>
@@ -61,7 +61,7 @@ export default function MyOrders({ navigation }: Props) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation?.goBack()}>
+        <TouchableOpacity onPress={onBack}>
           <Ionicons name="arrow-back" size={22} color="#222" />
         </TouchableOpacity>
         <Text style={styles.title}>My Orders</Text>
