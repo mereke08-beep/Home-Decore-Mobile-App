@@ -20,6 +20,10 @@ type Props = {
   onProductPress?: (product: Product) => void;
   onAddToCart?: (product: Product) => void;
   onNavPress?: (tab: NavTab) => void;
+  title?: string; // тақырып (әдепкі: Special Offer)
+  items?: Product[]; // көрсетілетін тауарлар (әдепкі: барлық тауар)
+  filterByCategory?: boolean; // табтар тізімді сүзе ме
+  activeNav?: NavTab; // төменгі мәзірде қай иконка белсенді
 };
 
 const categories = ['Living Room', 'Decorative Light', 'Bed'];
@@ -30,13 +34,19 @@ export default function SpecialOffer({
   onProductPress,
   onAddToCart,
   onNavPress,
+  title = 'Special Offer',
+  items,
+  filterByCategory = true,
+  activeNav = 'offers',
 }: Props) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [liked, setLiked] = useState<Record<string, boolean>>({});
 
-  const data = activeCategory
-    ? products.filter((p) => p.category === activeCategory)
-    : products;
+  const source = items ?? products;
+  const data =
+    filterByCategory && activeCategory
+      ? source.filter((p) => p.category === activeCategory)
+      : source;
 
   const renderItem = ({ item }: { item: Product }) => (
     <View style={styles.card}>
@@ -85,7 +95,7 @@ export default function SpecialOffer({
         <TouchableOpacity onPress={onBack} hitSlop={10}>
           <Ionicons name="arrow-back" size={22} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.title}>Special Offer</Text>
+        <Text style={styles.title}>{title}</Text>
         <TouchableOpacity style={styles.searchBtn} onPress={onSearch}>
           <Ionicons name="search" size={16} color={colors.primaryDark} />
         </TouchableOpacity>
@@ -121,7 +131,7 @@ export default function SpecialOffer({
         showsVerticalScrollIndicator={false}
       />
 
-      <BottomNav active="offers" onPress={onNavPress} />
+      <BottomNav active={activeNav} onPress={onNavPress} />
     </SafeAreaView>
   );
 }

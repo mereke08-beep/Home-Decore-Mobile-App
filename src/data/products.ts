@@ -23,3 +23,12 @@ export const products: Product[] = [
   { id: '5', name: 'Modern Shelf', price: 120.0, category: 'Living Room', description: LOREM, emoji: '🗄️' },
   { id: '6', name: 'Ceramic Vase', price: 35.5, category: 'Decorative Light', description: LOREM, emoji: '🏺' },
 ];
+
+// Bedroom (Top Menu) бетіндегі кереуеттер
+export const bedProducts: Product[] = [
+  { id: 'b1', name: 'Single Bed', price: 294.0, category: 'Bed', description: LOREM, emoji: '🛏️' },
+  { id: 'b2', name: 'Green Bed', price: 285.0, category: 'Bed', description: LOREM, emoji: '🛏️' },
+  { id: 'b3', name: 'Brown Bed', price: 280.0, category: 'Bed', description: LOREM, emoji: '🛏️' },
+  { id: 'b4', name: 'King Bed', price: 405.0, category: 'Bed', description: LOREM, emoji: '🛏️' },
+  { id: 'b5', name: 'Trundle Bed', price: 420.0, category: 'Bed', description: LOREM, emoji: '🛏️' },
+];

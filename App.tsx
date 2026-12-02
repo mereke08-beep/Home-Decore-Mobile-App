@@ -13,11 +13,10 @@ import Home from './src/components/Home';
 import Search from './src/components/Search';
 import SpecialOffer from './src/components/SpecialOffer';
 import ProductDetails from './src/components/ProductDetails';
-import Profile from './src/components/Profile'; 
-import EditProfile from './src/components/EditProfile'; 
-import MyOrders from './src/components/MyOrders'; 
+import BedroomMenu from './src/components/BedroomMenu';
+import UserReviews from './src/components/UserReviews';
 import { NavTab } from './src/components/BottomNav';
-import { Product } from './src/data/products';
+import { Product, bedProducts } from './src/data/products';
 import { colors } from './src/theme';
 
 // Бет түрлері. Жаңа бет қосқанда осында атын қосамыз.
@@ -33,10 +32,11 @@ type Page =
   | 'search'
   | 'specialOffer'
   | 'productDetails'
-  | 'cart'
-  | 'profile' // ЖАҢА
-  | 'editProfile' // ЖАҢА
-  | 'myOrders'; // ЖАҢА
+  | 'bedroomMenu'
+  | 'bedroomList'
+  | 'bedProduct'
+  | 'userReviews'
+  | 'cart';
 
 export default function App() {
   const [page, setPage] = useState<Page>('launch');
@@ -60,9 +60,9 @@ export default function App() {
         return setPage('specialOffer');
       case 'cart':
         return setPage('cart');
-      case 'profile': // ЖАҢА
-        return setPage('profile');
-      // 'list' беті әзірге жоқ
+      case 'list':
+        return setPage('bedroomMenu');
+      // 'profile' беті әзірге жоқ
       default:
         return;
     }
@@ -162,21 +162,62 @@ export default function App() {
         />
       );
 
-    // ЖАҢА: Профиль -> Edit Profile / My Orders
-    case 'profile':
+    // Top Menu: Bedroom категориялары
+    case 'bedroomMenu':
       return (
-        <Profile
+        <BedroomMenu
           onBack={() => setPage('home')}
-          onEdit={() => setPage('editProfile')}
-          onOrders={() => setPage('myOrders')}
+          onSearch={() => setPage('search')}
+          onCategoryPress={(name) => {
+            // Әзірге тек Beds беті бар, қалғандары кейін қосылады
+            if (name === 'Beds') setPage('bedroomList');
+          }}
+          onNavPress={handleNav}
         />
       );
 
-    case 'editProfile':
-      return <EditProfile onBack={() => setPage('profile')} />;
+    // Кереуеттер тізімі
+    case 'bedroomList':
+      return (
+        <SpecialOffer
+          title="Bedroom"
+          items={bedProducts}
+          filterByCategory={false}
+          activeNav="list"
+          onBack={() => setPage('bedroomMenu')}
+          onSearch={() => setPage('search')}
+          onProductPress={(p) => {
+            setSelectedProduct(p);
+            setPage('bedProduct');
+          }}
+          onAddToCart={addToCart}
+          onNavPress={handleNav}
+        />
+      );
 
-    case 'myOrders':
-      return <MyOrders onBack={() => setPage('profile')} />;
+    // Кереуеттің беті
+    case 'bedProduct':
+      return (
+        <ProductDetails
+          product={selectedProduct ?? bedProducts[4]}
+          title="Bedroom"
+          activeNav="list"
+          onBack={() => setPage('bedroomList')}
+          onSearch={() => setPage('search')}
+          onAddToCart={addToCart}
+          onReviews={() => setPage('userReviews')}
+          onNavPress={handleNav}
+        />
+      );
+
+    case 'userReviews':
+      return (
+        <UserReviews
+          onBack={() => setPage('bedProduct')}
+          onSearch={() => setPage('search')}
+          onNavPress={handleNav}
+        />
+      );
 
     // Себет беті әзірге уақытша (келесі қадамда жасаймыз)
     case 'cart':

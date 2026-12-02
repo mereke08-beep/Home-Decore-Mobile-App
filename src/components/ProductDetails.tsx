@@ -19,6 +19,9 @@ type Props = {
   onSearch?: () => void;
   onAddToCart?: (product: Product) => void;
   onNavPress?: (tab: NavTab) => void;
+  onReviews?: () => void; // "Users reviews" басылғанда
+  title?: string; // тақырып (әдепкі: тауар атының соңғы сөзі)
+  activeNav?: NavTab;
 };
 
 export default function ProductDetails({
@@ -27,6 +30,9 @@ export default function ProductDetails({
   onSearch,
   onAddToCart,
   onNavPress,
+  onReviews,
+  title,
+  activeNav = 'offers',
 }: Props) {
   const [liked, setLiked] = useState(false);
   const [rating, setRating] = useState(5);
@@ -37,7 +43,7 @@ export default function ProductDetails({
         <TouchableOpacity onPress={onBack} hitSlop={10}>
           <Ionicons name="arrow-back" size={22} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.title}>{product.name.split(' ').pop()}</Text>
+        <Text style={styles.title}>{title ?? product.name.split(' ').pop()}</Text>
         <TouchableOpacity style={styles.searchBtn} onPress={onSearch}>
           <Ionicons name="search" size={16} color={colors.primaryDark} />
         </TouchableOpacity>
@@ -74,7 +80,9 @@ export default function ProductDetails({
         </View>
 
         <View style={styles.reviewRow}>
-          <Text style={styles.reviewText}>Users reviews</Text>
+          <TouchableOpacity onPress={onReviews} hitSlop={8}>
+            <Text style={styles.reviewText}>Users reviews</Text>
+          </TouchableOpacity>
           <View style={styles.stars}>
             {[1, 2, 3, 4, 5].map((n) => (
               <TouchableOpacity key={n} onPress={() => setRating(n)} hitSlop={4}>
@@ -97,7 +105,7 @@ export default function ProductDetails({
         </TouchableOpacity>
       </ScrollView>
 
-      <BottomNav active="offers" onPress={onNavPress} />
+      <BottomNav active={activeNav} onPress={onNavPress} />
     </SafeAreaView>
   );
 }
