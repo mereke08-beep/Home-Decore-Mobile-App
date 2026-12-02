@@ -15,6 +15,11 @@ import SpecialOffer from './src/components/SpecialOffer';
 import ProductDetails from './src/components/ProductDetails';
 import BedroomMenu from './src/components/BedroomMenu';
 import UserReviews from './src/components/UserReviews';
+import CartList from './src/components/CartList';
+import EmptyCart from './src/components/EmptyCart';
+import Checkout from './src/components/Checkout';
+import OrderResult from './src/components/OrderResult';
+import TrackOrder from './src/components/TrackOrder';
 import Profile from './src/components/Profile';
 import EditProfile from './src/components/EditProfile';
 import MyOrders from './src/components/MyOrders';
@@ -65,6 +70,10 @@ type Page =
   | 'newCollectionList'
   | 'newCollectionProduct'
   | 'cart'
+  | 'checkout'
+  | 'orderSuccess'
+  | 'orderError'
+  | 'trackOrder'
   | 'profile'
   | 'editProfile'
   | 'myOrders';
@@ -84,6 +93,14 @@ export default function App() {
   const [reviewsBack, setReviewsBack] = useState<Page>('bedProduct');
 
   const addToCart = (product: Product) => setCart((c) => [...c, product]);
+
+  // Себеттен бір дананы алып тастайды
+  const removeFromCart = (product: Product) =>
+    setCart((c) => {
+      const i = c.findIndex((p) => p.id === product.id);
+      if (i === -1) return c;
+      return [...c.slice(0, i), ...c.slice(i + 1)];
+    });
 
   // Бөлмелер арасында ауысу (Top Menu беттерінің жоғарғы жолағы)
   const rooms = ['Bedroom', 'Living Room', 'Kitchen', 'Dining Room', 'Office'];
@@ -636,19 +653,70 @@ export default function App() {
     case 'myOrders':
       return <MyOrders onBack={() => setPage('profile')} />;
 
-    // Себет беті әзірге уақытша (келесі қадамда жасаймыз)
+    // Себет: тауарлар тізімі (себет бос болса "There Are No Items" көрінеді)
     case 'cart':
+      // Себет бос болса EmptyCart, әйтпесе тауарлар тізімі
+      return cart.length === 0 ? (
+        <EmptyCart onBack={() => setPage('home')} onNavPress={handleNav} />
+      ) : (
+        <CartList
+          items={cart}
+          onAdd={addToCart}
+          onRemove={removeFromCart}
+          onClear={() => setCart([])}
+          onBack={() => setPage('home')}
+          onCheckout={() => setPage('checkout')}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Тапсырысты рәсімдеу
+    case 'checkout':
       return (
-        <View style={styles.temp}>
-          <StatusBar style="dark" />
-          <Text style={styles.tempText}>Себетте: {cart.length} тауар</Text>
-          <Text
-            style={[styles.tempText, { marginTop: 16, color: colors.link }]}
-            onPress={() => setPage('specialOffer')}
-          >
-            Артқа
-          </Text>
-        </View>
+        <Checkout
+          items={cart}
+          onBack={() => setPage('cart')}
+          onPaid={() => {
+            setCart([]);
+            setPage('orderSuccess');
+          }}
+          onFailed={() => setPage('orderError')}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Тапсырыс сәтті
+    case 'orderSuccess':
+      return (
+        <OrderResult
+          variant="success"
+          onBack={() => setPage('home')}
+          onReturnHome={() => setPage('home')}
+          onPrimary={() => setPage('trackOrder')}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Төлем өтпеді
+    case 'orderError':
+      return (
+        <OrderResult
+          variant="error"
+          onBack={() => setPage('checkout')}
+          onReturnHome={() => setPage('home')}
+          onPrimary={() => setPage('checkout')}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Тапсырысты бақылау
+    case 'trackOrder':
+      return (
+        <TrackOrder
+          onBack={() => setPage('orderSuccess')}
+          onReturnHome={() => setPage('home')}
+          onNavPress={handleNav}
+        />
       );
 
     // Белгісіз бет болса уақытша экран
