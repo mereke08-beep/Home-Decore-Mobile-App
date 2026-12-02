@@ -68,3 +68,11 @@ export const deskProducts: Product[] = [
   { id: 'o4', name: 'Bronze Desktop', price: 282.0, category: 'Office', description: LOREM, emoji: '💻' },
   { id: 'o5', name: 'White Desktop', price: 520.0, category: 'Office', description: LOREM, emoji: '🖥️' },
 ];
+
+// Best Seller бетіндегі тауарлар
+export const bestSellerProducts: Product[] = [
+  { id: 'bs1', name: 'Green Bed', price: 285.0, category: 'Best Seller', description: LOREM, emoji: '🛏️' },
+  { id: 'bs2', name: 'Kitchen Cart', price: 40.0, category: 'Best Seller', description: LOREM, emoji: '🛒' },
+  { id: 'bs3', name: 'Kitchen Shelving', price: 15.0, category: 'Best Seller', description: LOREM, emoji: '🧺' },
+  { id: 'bs4', name: 'Kitchen Hutch', price: 620.0, category: 'Best Seller', description: LOREM, emoji: '🗄️' },
+];

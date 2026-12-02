@@ -15,13 +15,14 @@ const tabBarImage = require('../../assets/tab-bar.png'); // 393x58
 type Props = {
   onSearch: () => void; // лупа басылғанда Search бетіне өту
   onSpecialOffer?: () => void; // баннер басылғанда Special Offer бетіне өту
+  onShopNow?: () => void; // Shop Now басылғанда Best Seller бетіне өту
   onNavPress?: (tab: NavTab) => void; // төменгі мәзір басылғанда
 };
 
 // Төменгі мәзірдегі 5 иконка (тәртібі суреттегідей)
 const tabs: NavTab[] = ['home', 'list', 'cart', 'offers', 'profile'];
 
-export default function Home({ onSearch, onSpecialOffer, onNavPress }: Props) {
+export default function Home({ onSearch, onSpecialOffer, onShopNow, onNavPress }: Props) {
   return (
     <View style={styles.container}>
       <StatusBar style="dark" />
@@ -54,7 +55,7 @@ export default function Home({ onSearch, onSpecialOffer, onNavPress }: Props) {
           {/* Shop Now батырмасының аймағы */}
           <Pressable
             style={styles.shopArea}
-            onPress={() => console.log('Shop Now басылды')}
+            onPress={onShopNow}
           />
         </View>
 

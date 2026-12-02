@@ -26,6 +26,7 @@ import {
   kitchenProducts,
   diningProducts,
   deskProducts,
+  bestSellerProducts,
 } from './src/data/products';
 import { colors } from './src/theme';
 
@@ -58,6 +59,8 @@ type Page =
   | 'officeMenu'
   | 'deskList'
   | 'deskProduct'
+  | 'bestSellerList'
+  | 'bestSellerProduct'
   | 'cart'
   | 'profile'
   | 'editProfile'
@@ -169,6 +172,7 @@ export default function App() {
         <Home
           onSearch={() => setPage('search')}
           onSpecialOffer={() => setPage('specialOffer')}
+          onShopNow={() => setPage('bestSellerList')}
           onNavPress={handleNav}
         />
       );
@@ -537,6 +541,42 @@ export default function App() {
             setReviewsBack('deskProduct');
             setPage('userReviews');
           }}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Best Seller тізімі (Home-дағы Shop Now арқылы)
+    case 'bestSellerList':
+      return (
+        <SpecialOffer
+          title="Best Seller"
+          items={bestSellerProducts}
+          filterByCategory={false}
+          activeNav="home"
+          onTabPress={(c) => {
+            if (c === 'Living Room') setPage('livingRoomMenu');
+          }}
+          onBack={() => setPage('home')}
+          onSearch={() => setPage('search')}
+          onProductPress={(p) => {
+            setSelectedProduct(p);
+            setPage('bestSellerProduct');
+          }}
+          onAddToCart={addToCart}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Kitchen Cart беті
+    case 'bestSellerProduct':
+      return (
+        <ProductDetails
+          product={selectedProduct ?? bestSellerProducts[1]}
+          title={(selectedProduct ?? bestSellerProducts[1]).name}
+          activeNav="home"
+          onBack={() => setPage('bestSellerList')}
+          onSearch={() => setPage('search')}
+          onAddToCart={addToCart}
           onNavPress={handleNav}
         />
       );
