@@ -23,6 +23,11 @@ import TrackOrder from './src/components/TrackOrder';
 import Profile from './src/components/Profile';
 import EditProfile from './src/components/EditProfile';
 import MyOrders from './src/components/MyOrders';
+import Wishlist, {
+  CreateBoard,
+  BoardDetail,
+  WishNavTab,
+} from './src/components/Wishlist';
 import { NavTab } from './src/components/BottomNav';
 import {
   Product,
@@ -34,6 +39,7 @@ import {
   bestSellerProducts,
   newCollectionProducts,
 } from './src/data/products';
+import { WishBoard, initialBoards, makeBoard } from './src/data/Wishlist';
 import { colors } from './src/theme';
 
 // Бет түрлері. Жаңа бет қосқанда осында атын қосамыз.
@@ -76,7 +82,10 @@ type Page =
   | 'trackOrder'
   | 'profile'
   | 'editProfile'
-  | 'myOrders';
+  | 'myOrders'
+  | 'wishlist'
+  | 'wishlistCreate'
+  | 'wishlistBoard';
 
 export default function App() {
   const [page, setPage] = useState<Page>('launch');
@@ -88,6 +97,10 @@ export default function App() {
   // Таңдалған тауар және себет
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [cart, setCart] = useState<Product[]>([]);
+
+  // Wishlist: board тізімі және ашылған board
+  const [boards, setBoards] = useState<WishBoard[]>(initialBoards);
+  const [activeBoardId, setActiveBoardId] = useState<string | null>(null);
 
   // User Reviews бетінен артқа қай бетке қайту керек
   const [reviewsBack, setReviewsBack] = useState<Page>('bedProduct');
@@ -128,6 +141,12 @@ export default function App() {
       default:
         return;
     }
+  };
+
+  // Wishlist беттеріндегі навигация (жүрек иконкасы қосылған)
+  const handleWishNav = (tab: WishNavTab) => {
+    if (tab === 'wishlist') return setPage('wishlist');
+    return handleNav(tab);
   };
 
   switch (page) {
@@ -652,6 +671,58 @@ export default function App() {
 
     case 'myOrders':
       return <MyOrders onBack={() => setPage('profile')} />;
+
+    // Wishlist: board тізімі (бос болса "Your Wishlist Is Empty")
+    case 'wishlist':
+      return (
+        <Wishlist
+          boards={boards}
+          onBack={() => setPage('home')}
+          onCreate={() => setPage('wishlistCreate')}
+          onOpenBoard={(id) => {
+            setActiveBoardId(id);
+            setPage('wishlistBoard');
+          }}
+          onNavPress={handleWishNav}
+        />
+      );
+
+    // Create Your Board
+    case 'wishlistCreate':
+      return (
+        <CreateBoard
+          onBack={() => setPage('wishlist')}
+          onNext={(name) => {
+            setBoards((b) => [...b, makeBoard(name)]);
+            setPage('wishlist');
+          }}
+        />
+      );
+
+    // Board ішіндегі тауарлар
+    case 'wishlistBoard': {
+      const board = boards.find((b) => b.id === activeBoardId);
+      if (!board) {
+        return (
+          <Wishlist
+            boards={boards}
+            onBack={() => setPage('home')}
+            onCreate={() => setPage('wishlistCreate')}
+            onOpenBoard={() => {}}
+            onNavPress={handleWishNav}
+          />
+        );
+      }
+      return (
+        <BoardDetail
+          board={board}
+          onBack={() => setPage('wishlist')}
+          onCreate={() => setPage('wishlistCreate')}
+          onAddMore={() => setPage('home')}
+          onNavPress={handleWishNav}
+        />
+      );
+    }
 
     // Себет: тауарлар тізімі (себет бос болса "There Are No Items" көрінеді)
     case 'cart':
