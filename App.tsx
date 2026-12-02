@@ -23,6 +23,10 @@ import TrackOrder from './src/components/TrackOrder';
 import Profile from './src/components/Profile';
 import EditProfile from './src/components/EditProfile';
 import MyOrders from './src/components/MyOrders';
+import PaymentMethod, { AddCard, SavedCard } from './src/components/PaymentMethod';
+import Notification from './src/components/Notification';
+import Settings, { PasswordSettings } from './src/components/Settings';
+import Help, { CustomerService, Assistant, HelpTab } from './src/components/Help'; // ЖАҢА
 import Wishlist, {
   CreateBoard,
   BoardDetail,
@@ -83,6 +87,14 @@ type Page =
   | 'profile'
   | 'editProfile'
   | 'myOrders'
+  | 'paymentMethod'
+  | 'addCard'
+  | 'notification'
+  | 'settings'
+  | 'passwordSettings'
+  | 'help' // ЖАҢА
+  | 'customerService' // ЖАҢА
+  | 'assistant' // ЖАҢА
   | 'wishlist'
   | 'wishlistCreate'
   | 'wishlistBoard';
@@ -102,8 +114,20 @@ export default function App() {
   const [boards, setBoards] = useState<WishBoard[]>(initialBoards);
   const [activeBoardId, setActiveBoardId] = useState<string | null>(null);
 
+  // Сақталған карталар (Payment Methods)
+  const [cards, setCards] = useState<SavedCard[]>([
+    { id: '1', holder: 'Kathryn Murphy', number: '000 000 000 67', expiry: '04/28' },
+  ]);
+
   // User Reviews бетінен артқа қай бетке қайту керек
   const [reviewsBack, setReviewsBack] = useState<Page>('bedProduct');
+
+  // Notification бетінен артқа қай бетке қайту керек
+  // (Profile-дан келсе 'profile', Settings-тен келсе 'settings')
+  const [notificationBack, setNotificationBack] = useState<Page>('profile');
+
+  // ЖАҢА: Help бетінде қай қойынды ашылатыны ('contact' немесе 'faq')
+  const [helpTab, setHelpTab] = useState<HelpTab>('contact');
 
   const addToCart = (product: Product) => setCart((c) => [...c, product]);
 
@@ -656,13 +680,23 @@ export default function App() {
         />
       );
 
-    // Профиль -> Edit Profile / My Orders
+    // Профиль -> Edit Profile / My Orders / Payment / Notification / Settings / Help
     case 'profile':
       return (
         <Profile
           onBack={() => setPage('home')}
           onEdit={() => setPage('editProfile')}
           onOrders={() => setPage('myOrders')}
+          onPayment={() => setPage('paymentMethod')}
+          onNotification={() => {
+            setNotificationBack('profile');
+            setPage('notification');
+          }}
+          onSettings={() => setPage('settings')}
+          onHelp={() => {
+            setHelpTab('contact');
+            setPage('help');
+          }}
         />
       );
 
@@ -671,6 +705,88 @@ export default function App() {
 
     case 'myOrders':
       return <MyOrders onBack={() => setPage('profile')} />;
+
+    // Төлем әдістері: карталар тізімі
+    case 'paymentMethod':
+      return (
+        <PaymentMethod
+          cards={cards}
+          onBack={() => setPage('profile')}
+          onAddCard={() => setPage('addCard')}
+        />
+      );
+
+    // Жаңа карта қосу
+    case 'addCard':
+      return (
+        <AddCard
+          onBack={() => setPage('paymentMethod')}
+          onSave={(card) => {
+            setCards((c) => [...c, card]);
+            setPage('paymentMethod');
+          }}
+        />
+      );
+
+    // Хабарландыру қосқыштары
+    case 'notification':
+      return <Notification onBack={() => setPage(notificationBack)} />;
+
+    // Settings тізімі
+    case 'settings':
+      return (
+        <Settings
+          onBack={() => setPage('profile')}
+          onNotification={() => {
+            setNotificationBack('settings');
+            setPage('notification');
+          }}
+          onPassword={() => setPage('passwordSettings')}
+          onDeleteAccount={() => {
+            setCart([]);
+            setPage('welcome');
+          }}
+        />
+      );
+
+    // Құпия сөзді өзгерту
+    case 'passwordSettings':
+      return (
+        <PasswordSettings
+          onBack={() => setPage('settings')}
+          onForgot={() => setPage('forgot')}
+        />
+      );
+
+    // ЖАҢА: Help & FAQs (FAQ / Contact Us)
+    case 'help':
+      return (
+        <Help
+          initialTab={helpTab}
+          onBack={() => setPage('profile')}
+          onCustomerService={() => setPage('customerService')}
+        />
+      );
+
+    // ЖАҢА: Customer Service
+    case 'customerService':
+      return (
+        <CustomerService
+          onBack={() => {
+            setHelpTab('contact');
+            setPage('help');
+          }}
+          onAssistant={() => setPage('assistant')}
+          onHelpCenter={() => {
+            setHelpTab('faq');
+            setPage('help');
+          }}
+        />
+      );
+
+    // ЖАҢА: Assistant чаты
+    case 'assistant':
+      return <Assistant onBack={() => setPage('customerService')} />;
 
     // Wishlist: board тізімі (бос болса "Your Wishlist Is Empty")
     case 'wishlist':

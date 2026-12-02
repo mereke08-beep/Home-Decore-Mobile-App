@@ -8,6 +8,10 @@ type Props = {
   onBack?: () => void;
   onEdit?: () => void;
   onOrders?: () => void;
+  onPayment?: () => void;
+  onNotification?: () => void;
+  onSettings?: () => void;
+  onHelp?: () => void;
 };
 
 const menu = [
@@ -19,7 +23,23 @@ const menu = [
   { icon: 'log-out-outline', label: 'Logout' },
 ] as const;
 
-export default function Profile({ onBack, onEdit, onOrders }: Props) {
+export default function Profile({
+  onBack,
+  onEdit,
+  onOrders,
+  onPayment,
+  onNotification,
+  onSettings,
+  onHelp,
+}: Props) {
+  // Әр жолды басқанда қай функция шақырылатыны
+  const actions: Record<string, (() => void) | undefined> = {
+    'Payment Methods': onPayment,
+    Notification: onNotification,
+    Settings: onSettings,
+    Help: onHelp,
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -56,7 +76,7 @@ export default function Profile({ onBack, onEdit, onOrders }: Props) {
 
         <View style={styles.menu}>
           {menu.map((m) => (
-            <TouchableOpacity key={m.label} style={styles.row}>
+            <TouchableOpacity key={m.label} style={styles.row} onPress={actions[m.label]}>
               <View style={styles.iconCircle}>
                 <Ionicons name={m.icon} size={16} color="#222" />
               </View>
