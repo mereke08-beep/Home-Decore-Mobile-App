@@ -5,26 +5,39 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../theme';
 import BottomNav, { NavTab } from './BottomNav';
 
+type Tile = { name: string; flex: number };
+
 type Props = {
+  title?: string; // әдепкі: Bedroom
+  leftTiles?: Tile[];
+  rightTiles?: Tile[];
   onBack?: () => void;
   onSearch?: () => void;
   onCategoryPress?: (name: string) => void;
   onNavPress?: (tab: NavTab) => void;
 };
 
-// flex мәндері Figma-дағы плиткалардың биіктігіне пропорционал
-const leftColumn = [
+// flex мәндері Figma-дағы плиткалардың биіктігіне пропорционал (Bedroom)
+const leftColumn: Tile[] = [
   { name: 'Decorative Light', flex: 42 },
   { name: 'Beds', flex: 123 },
   { name: 'Chairs', flex: 68 },
 ];
-const rightColumn = [
+const rightColumn: Tile[] = [
   { name: 'Sofa', flex: 70 },
   { name: 'Tables', flex: 65 },
   { name: 'Cupboard', flex: 98 },
 ];
 
-export default function BedroomMenu({ onBack, onSearch, onCategoryPress, onNavPress }: Props) {
+export default function BedroomMenu({
+  title = 'Bedroom',
+  leftTiles = leftColumn,
+  rightTiles = rightColumn,
+  onBack,
+  onSearch,
+  onCategoryPress,
+  onNavPress,
+}: Props) {
   const renderTile = (t: { name: string; flex: number }) => (
     <TouchableOpacity
       key={t.name}
@@ -42,7 +55,7 @@ export default function BedroomMenu({ onBack, onSearch, onCategoryPress, onNavPr
         <TouchableOpacity onPress={onBack} hitSlop={10}>
           <Ionicons name="arrow-back" size={22} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.title}>Bedroom</Text>
+        <Text style={styles.title}>{title}</Text>
         <TouchableOpacity style={styles.searchBtn} onPress={onSearch}>
           <Ionicons name="search" size={16} color={colors.primaryDark} />
         </TouchableOpacity>
@@ -50,8 +63,8 @@ export default function BedroomMenu({ onBack, onSearch, onCategoryPress, onNavPr
 
       <View style={styles.grid}>
         <View style={styles.topRow}>
-          <View style={styles.column}>{leftColumn.map(renderTile)}</View>
-          <View style={styles.column}>{rightColumn.map(renderTile)}</View>
+          <View style={styles.column}>{leftTiles.map(renderTile)}</View>
+          <View style={styles.column}>{rightTiles.map(renderTile)}</View>
         </View>
         <View style={styles.decorRow}>{renderTile({ name: 'Decor', flex: 1 })}</View>
       </View>

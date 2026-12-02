@@ -15,8 +15,11 @@ import SpecialOffer from './src/components/SpecialOffer';
 import ProductDetails from './src/components/ProductDetails';
 import BedroomMenu from './src/components/BedroomMenu';
 import UserReviews from './src/components/UserReviews';
+import Profile from './src/components/Profile';
+import EditProfile from './src/components/EditProfile';
+import MyOrders from './src/components/MyOrders';
 import { NavTab } from './src/components/BottomNav';
-import { Product, bedProducts } from './src/data/products';
+import { Product, bedProducts, sofaProducts } from './src/data/products';
 import { colors } from './src/theme';
 
 // Бет түрлері. Жаңа бет қосқанда осында атын қосамыз.
@@ -36,7 +39,13 @@ type Page =
   | 'bedroomList'
   | 'bedProduct'
   | 'userReviews'
-  | 'cart';
+  | 'livingRoomMenu'
+  | 'sofaList'
+  | 'sofaProduct'
+  | 'cart'
+  | 'profile'
+  | 'editProfile'
+  | 'myOrders';
 
 export default function App() {
   const [page, setPage] = useState<Page>('launch');
@@ -48,6 +57,9 @@ export default function App() {
   // Таңдалған тауар және себет
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [cart, setCart] = useState<Product[]>([]);
+
+  // User Reviews бетінен артқа қай бетке қайту керек
+  const [reviewsBack, setReviewsBack] = useState<Page>('bedProduct');
 
   const addToCart = (product: Product) => setCart((c) => [...c, product]);
 
@@ -62,7 +74,8 @@ export default function App() {
         return setPage('cart');
       case 'list':
         return setPage('bedroomMenu');
-      // 'profile' беті әзірге жоқ
+      case 'profile':
+        return setPage('profile');
       default:
         return;
     }
@@ -184,6 +197,9 @@ export default function App() {
           items={bedProducts}
           filterByCategory={false}
           activeNav="list"
+          onTabPress={(c) => {
+            if (c === 'Living Room') setPage('livingRoomMenu');
+          }}
           onBack={() => setPage('bedroomMenu')}
           onSearch={() => setPage('search')}
           onProductPress={(p) => {
@@ -205,7 +221,10 @@ export default function App() {
           onBack={() => setPage('bedroomList')}
           onSearch={() => setPage('search')}
           onAddToCart={addToCart}
-          onReviews={() => setPage('userReviews')}
+          onReviews={() => {
+            setReviewsBack('bedProduct');
+            setPage('userReviews');
+          }}
           onNavPress={handleNav}
         />
       );
@@ -213,11 +232,92 @@ export default function App() {
     case 'userReviews':
       return (
         <UserReviews
-          onBack={() => setPage('bedProduct')}
+          onBack={() => setPage(reviewsBack)}
           onSearch={() => setPage('search')}
           onNavPress={handleNav}
         />
       );
+
+    // Living Room: категориялар торы
+    case 'livingRoomMenu':
+      return (
+        <BedroomMenu
+          title="Living Room"
+          leftTiles={[
+            { name: 'Decorative Light', flex: 37 },
+            { name: 'Lights', flex: 111 },
+            { name: 'Chairs', flex: 60 },
+          ]}
+          rightTiles={[
+            { name: 'Sofa', flex: 62 },
+            { name: 'Tables', flex: 60 },
+            { name: 'Cupboard', flex: 88 },
+          ]}
+          onBack={() => setPage('bedroomMenu')}
+          onSearch={() => setPage('search')}
+          onCategoryPress={(name) => {
+            // Әзірге тек Sofa беті бар
+            if (name === 'Sofa') setPage('sofaList');
+          }}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Дивандар тізімі
+    case 'sofaList':
+      return (
+        <SpecialOffer
+          title="Sofa"
+          items={sofaProducts}
+          filterByCategory={false}
+          activeNav="list"
+          onTabPress={(c) => {
+            if (c === 'Living Room') setPage('livingRoomMenu');
+          }}
+          onBack={() => setPage('livingRoomMenu')}
+          onSearch={() => setPage('search')}
+          onProductPress={(p) => {
+            setSelectedProduct(p);
+            setPage('sofaProduct');
+          }}
+          onAddToCart={addToCart}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Диванның беті
+    case 'sofaProduct':
+      return (
+        <ProductDetails
+          product={selectedProduct ?? sofaProducts[4]}
+          title="Sofa"
+          activeNav="list"
+          onBack={() => setPage('sofaList')}
+          onSearch={() => setPage('search')}
+          onAddToCart={addToCart}
+          onReviews={() => {
+            setReviewsBack('sofaProduct');
+            setPage('userReviews');
+          }}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Профиль -> Edit Profile / My Orders
+    case 'profile':
+      return (
+        <Profile
+          onBack={() => setPage('home')}
+          onEdit={() => setPage('editProfile')}
+          onOrders={() => setPage('myOrders')}
+        />
+      );
+
+    case 'editProfile':
+      return <EditProfile onBack={() => setPage('profile')} />;
+
+    case 'myOrders':
+      return <MyOrders onBack={() => setPage('profile')} />;
 
     // Себет беті әзірге уақытша (келесі қадамда жасаймыз)
     case 'cart':

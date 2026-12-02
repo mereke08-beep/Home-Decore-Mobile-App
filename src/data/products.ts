@@ -32,3 +32,12 @@ export const bedProducts: Product[] = [
   { id: 'b4', name: 'King Bed', price: 405.0, category: 'Bed', description: LOREM, emoji: '🛏️' },
   { id: 'b5', name: 'Trundle Bed', price: 420.0, category: 'Bed', description: LOREM, emoji: '🛏️' },
 ];
+
+// Living Room → Sofa бетіндегі дивандар
+export const sofaProducts: Product[] = [
+  { id: 's1', name: 'Luxe Lounge Sofa', price: 420.0, category: 'Living Room', description: LOREM, emoji: '🛋️' },
+  { id: 's2', name: 'Contemporary Sofa', price: 320.0, category: 'Living Room', description: LOREM, emoji: '🛋️' },
+  { id: 's3', name: 'Chesterfield Sofa', price: 220.0, category: 'Living Room', description: LOREM, emoji: '🛋️' },
+  { id: 's4', name: 'Scandinavian Sofa', price: 410.0, category: 'Living Room', description: LOREM, emoji: '🛋️' },
+  { id: 's5', name: 'Velvet Sofa', price: 520.0, category: 'Living Room', description: LOREM, emoji: '🛋️' },
+];

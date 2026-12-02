@@ -24,6 +24,7 @@ type Props = {
   items?: Product[]; // көрсетілетін тауарлар (әдепкі: барлық тауар)
   filterByCategory?: boolean; // табтар тізімді сүзе ме
   activeNav?: NavTab; // төменгі мәзірде қай иконка белсенді
+  onTabPress?: (category: string) => void; // берілсе, табтар сүзбей, осыны шақырады
 };
 
 const categories = ['Living Room', 'Decorative Light', 'Bed'];
@@ -38,6 +39,7 @@ export default function SpecialOffer({
   items,
   filterByCategory = true,
   activeNav = 'offers',
+  onTabPress,
 }: Props) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [liked, setLiked] = useState<Record<string, boolean>>({});
@@ -110,7 +112,11 @@ export default function SpecialOffer({
         {categories.map((c, i) => (
           <View key={c} style={styles.tabWrap}>
             <TouchableOpacity
-              onPress={() => setActiveCategory(activeCategory === c ? null : c)}
+              onPress={() =>
+                onTabPress
+                  ? onTabPress(c)
+                  : setActiveCategory(activeCategory === c ? null : c)
+              }
             >
               <Text style={[styles.tab, activeCategory === c && styles.tabActive]}>
                 {c}
