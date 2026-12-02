@@ -27,6 +27,7 @@ import {
   diningProducts,
   deskProducts,
   bestSellerProducts,
+  newCollectionProducts,
 } from './src/data/products';
 import { colors } from './src/theme';
 
@@ -61,6 +62,8 @@ type Page =
   | 'deskProduct'
   | 'bestSellerList'
   | 'bestSellerProduct'
+  | 'newCollectionList'
+  | 'newCollectionProduct'
   | 'cart'
   | 'profile'
   | 'editProfile'
@@ -173,6 +176,7 @@ export default function App() {
           onSearch={() => setPage('search')}
           onSpecialOffer={() => setPage('specialOffer')}
           onShopNow={() => setPage('bestSellerList')}
+          onNewCollection={() => setPage('newCollectionList')}
           onNavPress={handleNav}
         />
       );
@@ -575,6 +579,41 @@ export default function App() {
           title={(selectedProduct ?? bestSellerProducts[1]).name}
           activeNav="home"
           onBack={() => setPage('bestSellerList')}
+          onSearch={() => setPage('search')}
+          onAddToCart={addToCart}
+          onNavPress={handleNav}
+        />
+      );
+
+    // New Collection тізімі (Home-дағы New Collection суреті арқылы)
+    case 'newCollectionList':
+      return (
+        <SpecialOffer
+          title="New Collection"
+          items={newCollectionProducts}
+          filterByCategory={false}
+          activeNav="home"
+          onTabPress={(c) => {
+            if (c === 'Living Room') setPage('livingRoomMenu');
+          }}
+          onBack={() => setPage('home')}
+          onSearch={() => setPage('search')}
+          onProductPress={(p) => {
+            setSelectedProduct(p);
+            setPage('newCollectionProduct');
+          }}
+          onAddToCart={addToCart}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Modern Sofa беті
+    case 'newCollectionProduct':
+      return (
+        <ProductDetails
+          product={selectedProduct ?? newCollectionProducts[2]}
+          activeNav="home"
+          onBack={() => setPage('newCollectionList')}
           onSearch={() => setPage('search')}
           onAddToCart={addToCart}
           onNavPress={handleNav}

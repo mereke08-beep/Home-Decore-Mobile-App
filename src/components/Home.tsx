@@ -16,13 +16,20 @@ type Props = {
   onSearch: () => void; // лупа басылғанда Search бетіне өту
   onSpecialOffer?: () => void; // баннер басылғанда Special Offer бетіне өту
   onShopNow?: () => void; // Shop Now басылғанда Best Seller бетіне өту
+  onNewCollection?: () => void; // New Collection басылғанда сол бетке өту
   onNavPress?: (tab: NavTab) => void; // төменгі мәзір басылғанда
 };
 
 // Төменгі мәзірдегі 5 иконка (тәртібі суреттегідей)
 const tabs: NavTab[] = ['home', 'list', 'cart', 'offers', 'profile'];
 
-export default function Home({ onSearch, onSpecialOffer, onShopNow, onNavPress }: Props) {
+export default function Home({
+  onSearch,
+  onSpecialOffer,
+  onShopNow,
+  onNewCollection,
+  onNavPress,
+}: Props) {
   return (
     <View style={styles.container}>
       <StatusBar style="dark" />
@@ -60,7 +67,9 @@ export default function Home({ onSearch, onSpecialOffer, onShopNow, onNavPress }
         </View>
 
         {/* 3. New Collection */}
-        <Image source={newCollectionImage} style={styles.newCollectionImage} />
+        <Pressable onPress={onNewCollection}>
+          <Image source={newCollectionImage} style={styles.newCollectionImage} />
+        </Pressable>
       </ScrollView>
 
       {/* 4. Төменгі мәзір: 5 иконка, әрқайсысы бөлек басылады */}

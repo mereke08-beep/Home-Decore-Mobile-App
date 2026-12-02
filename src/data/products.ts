@@ -76,3 +76,11 @@ export const bestSellerProducts: Product[] = [
   { id: 'bs3', name: 'Kitchen Shelving', price: 15.0, category: 'Best Seller', description: LOREM, emoji: '🧺' },
   { id: 'bs4', name: 'Kitchen Hutch', price: 620.0, category: 'Best Seller', description: LOREM, emoji: '🗄️' },
 ];
+
+// New Collection бетіндегі тауарлар
+export const newCollectionProducts: Product[] = [
+  { id: 'nc1', name: 'Aluminum Chair', price: 120.0, category: 'New Collection', description: LOREM, emoji: '🪑' },
+  { id: 'nc2', name: 'Elegance Chair', price: 126.0, category: 'New Collection', description: LOREM, emoji: '🪑' },
+  { id: 'nc3', name: 'Modern Sofa', price: 200.0, category: 'New Collection', description: LOREM, emoji: '🛋️' },
+  { id: 'nc4', name: 'Stylish Chair', price: 120.0, category: 'New Collection', description: LOREM, emoji: '🪑' },
+];
