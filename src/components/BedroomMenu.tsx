@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../theme';
@@ -70,13 +70,18 @@ export default function BedroomMenu({
       </View>
 
       {rooms && (
-        <View style={styles.rooms}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.roomsScroll}
+          contentContainerStyle={styles.rooms}
+        >
           {rooms.map((r) => (
             <TouchableOpacity key={r} onPress={() => onRoomPress?.(r)} hitSlop={8}>
               <Text style={[styles.room, activeRoom === r && styles.roomActive]}>{r}</Text>
             </TouchableOpacity>
           ))}
-        </View>
+        </ScrollView>
       )}
 
       <View style={styles.grid}>
@@ -112,7 +117,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  rooms: { flexDirection: 'row', justifyContent: 'center', gap: 16, paddingTop: 4 },
+  roomsScroll: { flexGrow: 0 },
+  rooms: {
+    flexGrow: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 16,
+    paddingHorizontal: 16,
+    paddingTop: 4,
+  },
   room: { fontSize: 12, color: colors.placeholder },
   roomActive: { color: colors.primaryDark, fontWeight: '700' },
   grid: { flex: 1, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 16 },

@@ -25,6 +25,7 @@ import {
   sofaProducts,
   kitchenProducts,
   diningProducts,
+  deskProducts,
 } from './src/data/products';
 import { colors } from './src/theme';
 
@@ -54,6 +55,9 @@ type Page =
   | 'diningMenu'
   | 'diningList'
   | 'diningProduct'
+  | 'officeMenu'
+  | 'deskList'
+  | 'deskProduct'
   | 'cart'
   | 'profile'
   | 'editProfile'
@@ -76,12 +80,13 @@ export default function App() {
   const addToCart = (product: Product) => setCart((c) => [...c, product]);
 
   // Бөлмелер арасында ауысу (Top Menu беттерінің жоғарғы жолағы)
-  const rooms = ['Bedroom', 'Living Room', 'Kitchen', 'Dining Room'];
+  const rooms = ['Bedroom', 'Living Room', 'Kitchen', 'Dining Room', 'Office'];
   const goRoom = (room: string) => {
     if (room === 'Bedroom') setPage('bedroomMenu');
     else if (room === 'Living Room') setPage('livingRoomMenu');
     else if (room === 'Kitchen') setPage('kitchenMenu');
     else if (room === 'Dining Room') setPage('diningMenu');
+    else if (room === 'Office') setPage('officeMenu');
   };
 
   // Төменгі навигация батырмалары басылғанда
@@ -462,6 +467,74 @@ export default function App() {
           onAddToCart={addToCart}
           onReviews={() => {
             setReviewsBack('diningProduct');
+            setPage('userReviews');
+          }}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Office: категориялар торы
+    case 'officeMenu':
+      return (
+        <BedroomMenu
+          title="Office"
+          rooms={rooms}
+          activeRoom="Office"
+          onRoomPress={goRoom}
+          showDecorRow={false}
+          leftTiles={[
+            { name: 'Desk', flex: 39 },
+            { name: 'Chairs', flex: 114 },
+            { name: 'Lights', flex: 120 },
+          ]}
+          rightTiles={[
+            { name: 'Organizers', flex: 132 },
+            { name: 'Decor', flex: 148 },
+          ]}
+          onBack={() => setPage('bedroomMenu')}
+          onSearch={() => setPage('search')}
+          onCategoryPress={(name) => {
+            // Әзірге тек Desk беті бар
+            if (name === 'Desk') setPage('deskList');
+          }}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Desk тізімі
+    case 'deskList':
+      return (
+        <SpecialOffer
+          title="Desk"
+          items={deskProducts}
+          filterByCategory={false}
+          activeNav="list"
+          onTabPress={(c) => {
+            if (c === 'Living Room') setPage('livingRoomMenu');
+          }}
+          onBack={() => setPage('officeMenu')}
+          onSearch={() => setPage('search')}
+          onProductPress={(p) => {
+            setSelectedProduct(p);
+            setPage('deskProduct');
+          }}
+          onAddToCart={addToCart}
+          onNavPress={handleNav}
+        />
+      );
+
+    // White Desktop беті
+    case 'deskProduct':
+      return (
+        <ProductDetails
+          product={selectedProduct ?? deskProducts[4]}
+          title="Desk"
+          activeNav="list"
+          onBack={() => setPage('deskList')}
+          onSearch={() => setPage('search')}
+          onAddToCart={addToCart}
+          onReviews={() => {
+            setReviewsBack('deskProduct');
             setPage('userReviews');
           }}
           onNavPress={handleNav}

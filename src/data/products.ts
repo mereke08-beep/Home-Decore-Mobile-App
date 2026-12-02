@@ -59,3 +59,12 @@ export const diningProducts: Product[] = [
   { id: 'd4', name: 'Bohemian Table', price: 410.0, category: 'Dining Room', description: LOREM, emoji: '🪑' },
   { id: 'd5', name: 'Glass Table', price: 220.0, category: 'Dining Room', description: LOREM, emoji: '🪑' },
 ];
+
+// Office → Desk бетіндегі үстелдер
+export const deskProducts: Product[] = [
+  { id: 'o1', name: 'Classic Desktop', price: 238.99, category: 'Office', description: LOREM, emoji: '🖥️' },
+  { id: 'o2', name: 'Modern Desktop', price: 457.0, category: 'Office', description: LOREM, emoji: '🖥️' },
+  { id: 'o3', name: 'Minimalist Desktop', price: 189.0, category: 'Office', description: LOREM, emoji: '💻' },
+  { id: 'o4', name: 'Bronze Desktop', price: 282.0, category: 'Office', description: LOREM, emoji: '💻' },
+  { id: 'o5', name: 'White Desktop', price: 520.0, category: 'Office', description: LOREM, emoji: '🖥️' },
+];
