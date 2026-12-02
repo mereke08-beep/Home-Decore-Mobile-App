@@ -19,7 +19,7 @@ import Profile from './src/components/Profile';
 import EditProfile from './src/components/EditProfile';
 import MyOrders from './src/components/MyOrders';
 import { NavTab } from './src/components/BottomNav';
-import { Product, bedProducts, sofaProducts } from './src/data/products';
+import { Product, bedProducts, sofaProducts, kitchenProducts } from './src/data/products';
 import { colors } from './src/theme';
 
 // Бет түрлері. Жаңа бет қосқанда осында атын қосамыз.
@@ -42,6 +42,9 @@ type Page =
   | 'livingRoomMenu'
   | 'sofaList'
   | 'sofaProduct'
+  | 'kitchenMenu'
+  | 'kitchenList'
+  | 'kitchenProduct'
   | 'cart'
   | 'profile'
   | 'editProfile'
@@ -62,6 +65,14 @@ export default function App() {
   const [reviewsBack, setReviewsBack] = useState<Page>('bedProduct');
 
   const addToCart = (product: Product) => setCart((c) => [...c, product]);
+
+  // Бөлмелер арасында ауысу (Top Menu беттерінің жоғарғы жолағы)
+  const rooms = ['Bedroom', 'Living Room', 'Kitchen'];
+  const goRoom = (room: string) => {
+    if (room === 'Bedroom') setPage('bedroomMenu');
+    else if (room === 'Living Room') setPage('livingRoomMenu');
+    else if (room === 'Kitchen') setPage('kitchenMenu');
+  };
 
   // Төменгі навигация батырмалары басылғанда
   const handleNav = (tab: NavTab) => {
@@ -179,6 +190,9 @@ export default function App() {
     case 'bedroomMenu':
       return (
         <BedroomMenu
+          rooms={rooms}
+          activeRoom="Bedroom"
+          onRoomPress={goRoom}
           onBack={() => setPage('home')}
           onSearch={() => setPage('search')}
           onCategoryPress={(name) => {
@@ -243,6 +257,9 @@ export default function App() {
       return (
         <BedroomMenu
           title="Living Room"
+          rooms={rooms}
+          activeRoom="Living Room"
+          onRoomPress={goRoom}
           leftTiles={[
             { name: 'Decorative Light', flex: 37 },
             { name: 'Lights', flex: 111 },
@@ -297,6 +314,75 @@ export default function App() {
           onAddToCart={addToCart}
           onReviews={() => {
             setReviewsBack('sofaProduct');
+            setPage('userReviews');
+          }}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Kitchen: категориялар торы
+    case 'kitchenMenu':
+      return (
+        <BedroomMenu
+          title="Kitchen"
+          rooms={rooms}
+          activeRoom="Kitchen"
+          onRoomPress={goRoom}
+          showDecorRow={false}
+          leftTiles={[
+            { name: 'Auxiliary Furniture', flex: 38 },
+            { name: 'Lights', flex: 115 },
+            { name: 'Chairs', flex: 120 },
+          ]}
+          rightTiles={[
+            { name: 'Storage', flex: 65 },
+            { name: 'Tables', flex: 61 },
+            { name: 'Decor', flex: 149 },
+          ]}
+          onBack={() => setPage('bedroomMenu')}
+          onSearch={() => setPage('search')}
+          onCategoryPress={(name) => {
+            // Әзірге тек Auxiliary Furniture беті бар
+            if (name === 'Auxiliary Furniture') setPage('kitchenList');
+          }}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Auxiliary furniture тізімі
+    case 'kitchenList':
+      return (
+        <SpecialOffer
+          title="Auxiliary Furniture"
+          items={kitchenProducts}
+          filterByCategory={false}
+          activeNav="list"
+          onTabPress={(c) => {
+            if (c === 'Living Room') setPage('livingRoomMenu');
+          }}
+          onBack={() => setPage('kitchenMenu')}
+          onSearch={() => setPage('search')}
+          onProductPress={(p) => {
+            setSelectedProduct(p);
+            setPage('kitchenProduct');
+          }}
+          onAddToCart={addToCart}
+          onNavPress={handleNav}
+        />
+      );
+
+    // Wooden Kitchen беті
+    case 'kitchenProduct':
+      return (
+        <ProductDetails
+          product={selectedProduct ?? kitchenProducts[4]}
+          title="Auxiliary Furniture"
+          activeNav="list"
+          onBack={() => setPage('kitchenList')}
+          onSearch={() => setPage('search')}
+          onAddToCart={addToCart}
+          onReviews={() => {
+            setReviewsBack('kitchenProduct');
             setPage('userReviews');
           }}
           onNavPress={handleNav}

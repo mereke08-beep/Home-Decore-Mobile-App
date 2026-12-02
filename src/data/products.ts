@@ -41,3 +41,12 @@ export const sofaProducts: Product[] = [
   { id: 's4', name: 'Scandinavian Sofa', price: 410.0, category: 'Living Room', description: LOREM, emoji: '🛋️' },
   { id: 's5', name: 'Velvet Sofa', price: 520.0, category: 'Living Room', description: LOREM, emoji: '🛋️' },
 ];
+
+// Kitchen → Auxiliary furniture бетіндегі жиһаз
+export const kitchenProducts: Product[] = [
+  { id: 'k1', name: 'Kitchen Hutch', price: 620.0, category: 'Kitchen', description: LOREM, emoji: '🗄️' },
+  { id: 'k2', name: 'Vintage Cabinet', price: 270.0, category: 'Kitchen', description: LOREM, emoji: '🚪' },
+  { id: 'k3', name: 'Marble Shelving', price: 80.0, category: 'Kitchen', description: LOREM, emoji: '🍽️' },
+  { id: 'k4', name: 'Kitchen Shelving', price: 40.0, category: 'Kitchen', description: LOREM, emoji: '🧺' },
+  { id: 'k5', name: 'Wooden Kitchen', price: 680.0, category: 'Kitchen', description: LOREM, emoji: '🗄️' },
+];
